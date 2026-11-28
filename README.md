@@ -8,6 +8,8 @@
 
 A Home Assistant Add-on that provides self-hosted Nest thermostat control via the NoLongerEvil API. Control your Nest thermostats locally without relying on external cloud services.
 
+The add-on is all you need: it runs the NoLongerEvil server your thermostats connect to, and it adds each thermostat to Home Assistant through MQTT discovery. No HACS integration is required. The only other requirement is an MQTT broker, either the Mosquitto broker add-on or your own broker set with `mqtt_host`. A new thermostat shows up in Home Assistant as soon as it connects, without restarting the add-on.
+
 ## Installation
 
 ### Quick Install
