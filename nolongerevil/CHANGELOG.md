@@ -2,6 +2,33 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.0.9] - Nov 29, 2026
+
+### Server 1.0.2
+
+Updated the bundled server to NoLongerEvil-SelfHosted v1.0.2.
+
+### Added
+
+- **Outdoor temperature**: published to Home Assistant from the weather service
+- **Eco switch**: turn manual eco on and off from Home Assistant
+- **Humidity target and fan timer presets** in the control panel
+- **Rename a thermostat** from the control panel
+- **Older Gen 2 firmware**: support for the v3 transport API used by firmware 4.3.x
+
+### Fixed
+
+- Eco preset getting stuck, and Home Assistant's none preset now means home
+- MQTT availability after a reconnect, duplicate commands, and unchanged values re-sent on every update
+- Setpoint shown in off mode and Home/Away reported as presence
+- Home Assistant heat_cool mode accepted
+- Entity names no longer include the serial the thermostat appends to its name
+- A server-set fan timer is kept when the thermostat echoes an old value
+- Half-degree setpoints shown in the schedule
+- A warning with a restart hint when a nearly empty device or shared bucket is pushed
+
+---
+
 ## [0.0.8] - Mar 31, 2026
 
 ### Network Scanner and Device Credentials
