@@ -38,6 +38,32 @@ How long device pairing codes remain valid. Default is 3600 seconds (1 hour).
 
 Enable verbose logging for troubleshooting device communication issues. Logs are stored in `/data/debug-logs/`.
 
+### outdoor_temperature_topic, outdoor_temperature_unit, outdoor_humidity_topic (optional)
+
+Use your own outdoor sensors instead of the weather service's current conditions. Set a topic on the add-on's MQTT broker where a sensor publishes a bare number: degrees for the temperature (`outdoor_temperature_unit`: `C` or `F`), percent for the relative humidity. Either one works without the other. Use topics outside `nolongerevil/`, where the add-on publishes the thermostat's own state; it never takes sensor readings from there.
+
+While a sensor reports, its reading replaces the weather service's current value in the weather sent to the thermostat. The temperature also replaces the Home Assistant outdoor temperature sensor. The forecast still comes from the weather service. If a sensor stops reporting for `outdoor_sensor_max_age_seconds` (default 1800), or publishes something that isn't a number (such as `unavailable`), the weather service's value is used again.
+
+To publish a Home Assistant sensor's state to a topic, use an automation. Publish on every change, and also on a timer shorter than `outdoor_sensor_max_age_seconds`: a steady reading doesn't change state, and without the timer it would expire and the weather service would take over again.
+
+```yaml
+automation:
+  - alias: Outdoor temperature to NoLongerEvil
+    triggers:
+      - trigger: state
+        entity_id: sensor.outdoor_temperature
+      - trigger: time_pattern
+        minutes: "/10"
+    actions:
+      - action: mqtt.publish
+        data:
+          topic: home/outdoor/temperature
+          payload: "{{ states('sensor.outdoor_temperature') }}"
+          retain: true
+```
+
+Then set `outdoor_temperature_topic` to `home/outdoor/temperature`, and do the same, with both triggers, for a humidity sensor with `outdoor_humidity_topic`.
+
 ## Pairing a Device
 
 1. Open the add-on Web UI

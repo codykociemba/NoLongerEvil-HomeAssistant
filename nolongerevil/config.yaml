@@ -33,6 +33,9 @@ options:
   mqtt_port: 1883
   mqtt_user: ""
   mqtt_password: ""
+  outdoor_temperature_topic: ""
+  outdoor_temperature_unit: "C"
+  outdoor_humidity_topic: ""
 schema:
   api_origin: str
   entry_key_ttl_seconds: int
@@ -42,3 +45,7 @@ schema:
   mqtt_port: port?
   mqtt_user: str?
   mqtt_password: password?
+  outdoor_temperature_topic: str?
+  outdoor_temperature_unit: list(C|F)?
+  outdoor_humidity_topic: str?
+  outdoor_sensor_max_age_seconds: int(60,)?

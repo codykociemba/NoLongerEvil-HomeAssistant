@@ -86,6 +86,25 @@ else
     exit 1
 fi
 
+# Optional local outdoor sensors (MQTT topics). Their readings replace the
+# weather service's current temperature and humidity while they report.
+if bashio::config.has_value 'outdoor_temperature_topic'; then
+    MQTT_OUTDOOR_TEMPERATURE_TOPIC=$(bashio::config 'outdoor_temperature_topic')
+    export MQTT_OUTDOOR_TEMPERATURE_TOPIC
+    if bashio::config.has_value 'outdoor_temperature_unit'; then
+        MQTT_OUTDOOR_TEMPERATURE_UNIT=$(bashio::config 'outdoor_temperature_unit')
+        export MQTT_OUTDOOR_TEMPERATURE_UNIT
+    fi
+fi
+if bashio::config.has_value 'outdoor_humidity_topic'; then
+    MQTT_OUTDOOR_HUMIDITY_TOPIC=$(bashio::config 'outdoor_humidity_topic')
+    export MQTT_OUTDOOR_HUMIDITY_TOPIC
+fi
+if bashio::config.has_value 'outdoor_sensor_max_age_seconds'; then
+    OUTDOOR_SENSOR_MAX_AGE_SECONDS=$(bashio::config 'outdoor_sensor_max_age_seconds')
+    export OUTDOOR_SENSOR_MAX_AGE_SECONDS
+fi
+
 # Set environment variables for Python server
 export API_ORIGIN
 export SERVER_PORT
@@ -104,6 +123,12 @@ bashio::log.info "  DEBUG_LOGGING: ${DEBUG_LOGGING}"
 bashio::log.info "  REQUIRE_DEVICE_PAIRING: ${REQUIRE_DEVICE_PAIRING}"
 bashio::log.info "  MQTT_HOST: ${MQTT_HOST}"
 bashio::log.info "  MQTT_PORT: ${MQTT_PORT}"
+if bashio::var.has_value "${MQTT_OUTDOOR_TEMPERATURE_TOPIC:-}"; then
+    bashio::log.info "  Outdoor temperature: ${MQTT_OUTDOOR_TEMPERATURE_TOPIC} (${MQTT_OUTDOOR_TEMPERATURE_UNIT:-C})"
+fi
+if bashio::var.has_value "${MQTT_OUTDOOR_HUMIDITY_TOPIC:-}"; then
+    bashio::log.info "  Outdoor humidity: ${MQTT_OUTDOOR_HUMIDITY_TOPIC}"
+fi
 bashio::log.info ""
 bashio::log.info "Nest devices will connect to: ${API_ORIGIN}"
 
